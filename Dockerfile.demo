@@ -1,15 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
-# Demo runner: Python + this package + MCP Toolbox 1.19.0 (linux/amd64 only upstream, checked by SHA-256).
+# Demo runner: Python + this package + crystaldba/postgres-mcp pinned to commit 03c9b31 (see
+# requirements-postgres-mcp.lock), installed in its own virtualenv.
 FROM python:3.12.14-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
-ARG TOOLBOX_VERSION=1.19.0
-ARG TOOLBOX_SHA256=084e17df89cb988fdeb9c6bc55f01623fb538baaf1c8f6f311a07ffea8c6026f
-RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client curl ca-certificates \
- && rm -rf /var/lib/apt/lists/* \
- && curl -fsSL -o /usr/local/bin/toolbox \
-      "https://storage.googleapis.com/mcp-toolbox-for-databases/v${TOOLBOX_VERSION}/linux/amd64/toolbox" \
- && echo "${TOOLBOX_SHA256}  /usr/local/bin/toolbox" | sha256sum -c - \
- && chmod +x /usr/local/bin/toolbox
+RUN apt-get update && apt-get install -y --no-install-recommends postgresql-client git ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+COPY requirements-postgres-mcp.lock ./
+RUN python -m venv /opt/postgres-mcp && /opt/postgres-mcp/bin/pip install --no-cache-dir -r requirements-postgres-mcp.lock
 COPY requirements.lock pyproject.toml README.md LICENSE ./
 COPY pg_task_scope ./pg_task_scope
 RUN pip install --no-cache-dir -r requirements.lock && pip install --no-cache-dir --no-deps .
@@ -17,4 +14,5 @@ COPY eval ./eval
 COPY scripts ./scripts
 COPY tests ./tests
 COPY EXPECTED.md ./
+ENV PGTS_POSTGRES_MCP=/opt/postgres-mcp/bin/postgres-mcp
 CMD ["python", "-m", "eval.demo"]

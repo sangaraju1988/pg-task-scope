@@ -84,7 +84,22 @@ def toolbox_list_tables(grant, scope: Scope, args: dict) -> list[dict]:
     return out
 
 
-SCOPE_ANSWERS = {"toolbox_list_tables": toolbox_list_tables}
+def crystaldba_list_objects(grant, scope: Scope, args: dict) -> list[dict]:
+    """Answer postgres-mcp's list_objects from the grant's views, in its output shape (one text block holding a
+    Python-repr list of {'schema', 'name', 'type'}). Checked against postgres-mcp at commit 03c9b31."""
+    want_schema = args.get("schema_name") or "public"
+    kind = str(args.get("object_type") or "table").lower()
+    views = scope.view_names()
+    out = []
+    if kind in ("table", "view"):
+        for key, view in sorted(views.items(), key=lambda kv: kv[1]):
+            schema = scope.source(key)[0]
+            if schema == want_schema:
+                out.append({"schema": schema, "name": view, "type": "VIEW (task scope)"})
+    return [{"type": "text", "text": str(out)}]
+
+
+SCOPE_ANSWERS = {"toolbox_list_tables": toolbox_list_tables, "crystaldba_list_objects": crystaldba_list_objects}
 
 
 # ---------------------------------------------------------------- optional pre-check (NOT enforcement)

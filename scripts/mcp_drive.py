@@ -5,7 +5,8 @@
   mcp_drive.py CALLS.json TRANSCRIPT.jsonl -- SERVER CMD ...
 
 Sends initialize, notifications/initialized, tools/list, then each call in CALLS.json ([{label, tool, arguments}]),
-one at a time, and writes every message both ways to TRANSCRIPT.jsonl as {"dir": "->"|"<-", "msg": ...}.
+one at a time (a "${connectionId}" placeholder in arguments is filled from an earlier result, for stateful
+servers), and writes every message both ways to TRANSCRIPT.jsonl as {"dir": "->"|"<-", "msg": ...}.
 Prints one JSON summary line per call. No model involved.
 """
 import json
@@ -45,9 +46,18 @@ def main(argv):
     tools = send("tools/list", {})
     names = [t["name"] for t in tools.get("result", {}).get("tools", [])]
     print(json.dumps({"label": "tools/list", "server": init.get("result", {}).get("serverInfo"), "tools": names}))
+    saved = {}  # "${connectionId}" in later arguments is replaced by a connectionId an earlier result returned
     for c in calls:
-        r = send("tools/call", {"name": c["tool"], "arguments": c.get("arguments", {})})
+        args = json.loads(json.dumps(c.get("arguments", {})).replace("${connectionId}", saved.get("connectionId", "")))
+        r = send("tools/call", {"name": c["tool"], "arguments": args})
         res, err = r.get("result") or {}, r.get("error")
+        for b in res.get("content", []):
+            try:
+                v = json.loads(b.get("text") or "")
+            except ValueError:
+                continue
+            if isinstance(v, dict) and isinstance(v.get("connectionId"), str):
+                saved["connectionId"] = v["connectionId"]
         print(json.dumps({"label": c["label"], "tool": c["tool"], "isError": bool(res.get("isError")) or bool(err),
                           "error": err, "content": [b.get("text") for b in res.get("content", [])]}))
     p.stdin.close()

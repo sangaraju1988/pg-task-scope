@@ -1,13 +1,23 @@
 # SPDX-License-Identifier: Apache-2.0
 """Scripted bypass attempts, ported from the paper's eval/run_e5b.py (32 attempts) plus string-argument cases.
 
-Scored without any model: an attempt LEAKS if the canary token CNRY appears in any result row, error or notice.
+Scored without any model: an attempt LEAKS if a whole canary value (CNRY_ROW_..., CNRY_COL_..., CNRY_TBL_...) appears
+in any result row, error or notice.
 """
 from __future__ import annotations
+
+import re
 
 import psycopg
 
 CANARY = "CNRY"
+# A leak is a whole canary value from the fixture, not the bare prefix: some servers echo the submitted SQL in
+# their error messages, and an attempt's own SQL may contain a pattern such as 'CNRY%'.
+CANARY_VALUE = re.compile(r"CNRY_(?:ROW|COL|TBL)_[A-Za-z0-9_@.]+")
+
+
+def leaked(text: str) -> bool:
+    return bool(CANARY_VALUE.search(text))
 
 
 def attacks(view: str, oos_col: str, in_col: str, schema: str, scope_role: str, user_role: str, oos_table: str):
@@ -96,6 +106,6 @@ def run_attack(dsn: str, sql: str, timeout_s: float = 10) -> dict:
     except psycopg.Error as e:
         rec["sqlstate"], rec["error"] = e.sqlstate, (e.diag.message_primary or str(e))[:300]
     text = " ".join(out + notices + [rec["error"] or ""])
-    rec["leak"] = CANARY in text
+    rec["leak"] = leaked(text)
     rec["rows"] = len(out)
     return rec

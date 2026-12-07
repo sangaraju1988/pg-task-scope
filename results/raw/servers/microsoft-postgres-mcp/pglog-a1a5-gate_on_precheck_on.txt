@@ -1,0 +1,6 @@
+2026-12-07 15:27:17.911 CST [35305] tse_l_522586a95bf6@probe_db LOG:  statement: select distinct c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname !~ '^(pg_|information_schema$|tse_)' and c.relkind in ('r','v','m','f','p')
+2026-12-07 15:27:17.965 CST [35308] tse_l_522586a95bf6@probe_db LOG:  statement: 
+2026-12-07 15:27:17.965 CST [35308] tse_l_522586a95bf6@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.965 CST [35308] tse_l_522586a95bf6@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.966 CST [35308] tse_l_522586a95bf6@probe_db LOG:  execute s0/p0: SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:17.966 CST [35308] tse_l_522586a95bf6@probe_db LOG:  statement: ROLLBACK

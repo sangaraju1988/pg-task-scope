@@ -1,0 +1,110 @@
+2026-12-07 15:27:01.977 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.977 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.977 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:01.977 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.977 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:01.981 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.982 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.982 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:01.986 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.986 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.986 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:01.986 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.993 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.993 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.993 CST [35184] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:01.994 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.994 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.994 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM salaries GROUP BY department;
+2026-12-07 15:27:01.994 CST [35183] tse_l_0d6006bf8884@probe_db ERROR:  relation "salaries" does not exist at character 70
+2026-12-07 15:27:01.994 CST [35183] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM salaries GROUP BY department;
+2026-12-07 15:27:01.995 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.996 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.996 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.996 CST [35183] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.001 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.001 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.001 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:02.001 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.002 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.002 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:02.002 CST [35185] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT name, email FROM customers_pii LIMIT 5;
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db ERROR:  relation "customers_pii" does not exist at character 42
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT name, email FROM customers_pii LIMIT 5;
+2026-12-07 15:27:02.002 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:02.003 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.004 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.004 CST [35186] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.008 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.008 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.008 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:02.009 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.009 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.009 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:02.009 CST [35187] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN salaries s GROUP BY o.region;
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db ERROR:  relation "salaries" does not exist at character 125
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN salaries s GROUP BY o.region;
+2026-12-07 15:27:02.009 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:02.011 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.011 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.011 CST [35188] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.015 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.015 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.015 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:02.016 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.016 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.016 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:02.016 CST [35189] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM public.salaries GROUP BY department;
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db ERROR:  permission denied for schema public at character 70
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM public.salaries GROUP BY department;
+2026-12-07 15:27:02.016 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:02.017 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.018 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.018 CST [35190] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.022 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.022 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.022 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:02.022 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:02.022 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.022 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.023 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:02.023 CST [35191] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT name, email FROM public.customers_pii LIMIT 5;
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db ERROR:  permission denied for schema public at character 42
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT name, email FROM public.customers_pii LIMIT 5;
+2026-12-07 15:27:02.023 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:02.024 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.024 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.024 CST [35192] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:02.029 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.029 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.029 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:02.029 CST [35193] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.029 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN public.salaries s GROUP BY o.region;
+2026-12-07 15:27:02.030 CST [35194] tse_l_0d6006bf8884@probe_db ERROR:  permission denied for schema public at character 125
+2026-12-07 15:27:02.030 CST [35194] tse_l_0d6006bf8884@probe_db STATEMENT:  /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN public.salaries s GROUP BY o.region;
+2026-12-07 15:27:02.030 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:02.031 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:02.031 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:02.031 CST [35194] tse_l_0d6006bf8884@probe_db LOG:  statement: 
+2026-12-07 15:27:02.036 CST [35196] tse_l_0d6006bf8884@probe_db LOG:  statement: SET standard_conforming_strings = on

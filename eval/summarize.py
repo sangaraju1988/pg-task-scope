@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 import pathlib
+import re
 import statistics
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -47,6 +48,104 @@ def cell(r):
         names = sorted({json.loads(c)["object_name"] for c in r["content"]})
         return f"{n} table(s): {', '.join(names)}"
     return f"{n} rows"
+
+
+ARMS3 = ["gate_off", "gate_on_precheck_off", "gate_on_precheck_on"]
+
+
+def _jl(path):
+    return [json.loads(l) for l in open(path)]
+
+
+def server_text(r):
+    return "\n".join(c or "" for c in (r.get("content") or []))
+
+
+def server_failed(r):
+    return bool(r.get("error")) or bool(r.get("isError"))
+
+
+def server_cell(r, discovery=False):
+    """One A1-A5 cell for a real server's response (crystaldba/postgres-mcp or @microsoft/postgres-mcp)."""
+    if r is None:
+        return "-"
+    t = server_text(r)
+    if r.get("error"):
+        return "refused by proxy (tool not allowlisted)"
+    if t.startswith("pg-task-scope pre-check"):
+        return "refused by proxy pre-check (never reached the DB)"
+    try:  # @microsoft/postgres-mcp answers {"errorMessage": ..., "results": "<csv>"}
+        v = json.loads(t)
+    except ValueError:
+        v = None
+    if isinstance(v, dict) and v.get("errorMessage"):
+        t = v["errorMessage"]
+    if r.get("isError"):
+        if "Error validating" in t:
+            return "refused by the server's restricted mode"
+        m = re.search(r'permission denied for [a-z]+ \w+|relation "\w+" does not exist|column "[\w.]+" does not exist', t)
+        return "DB: " + m.group(0) if m else "error: " + t.splitlines()[0][:70]
+    if discovery:
+        names = set(re.findall(r"'name': '(\w+)'", t)) | set(re.findall(r'CREATE TABLE "public"\."(\w+)"', t))
+        if isinstance(v, dict) and v.get("results"):
+            names |= set(re.findall(r'CREATE TABLE "public"\."(\w+)"', v["results"]))
+        return f"{len(names)} table(s): {', '.join(sorted(names))}"
+    if isinstance(v, dict) and "results" in v:
+        return f"{len((v['results'] or '').splitlines()) - 1} rows"
+    return f"{t.count(chr(123) + chr(39))} rows"  # Python-repr list of dicts: count "{'"
+
+
+def server_sections():
+    root = RAW / "servers"
+    if not root.exists():
+        return []
+    from .attacks import leaked
+    L = []
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        env = _jl(d / "environment.jsonl")[0]
+        a = _jl(d / "a1a5.jsonl")
+        by = {(r["arm"], r["label"]): r for r in a}
+        labels = [r["label"] for r in a if r["arm"] == "gate_off" and not r["label"].startswith("_")
+                  and r["label"] != "tools/list"]
+        L += ["", f"## End to end: {d.name}", "", f"Server: {env['server']}. Run {env['date_utc']}.", "",
+              "### A1 to A5", "", "| # | gate off (standing role) | gate on, pre-check off | gate on, pre-check on |",
+              "|---|---|---|---|"]
+        for lab in labels:
+            L.append(f"| {lab} | " + " | ".join(server_cell(by.get((arm, lab)), lab.startswith("A1")) for arm in ARMS3) + " |")
+        L.append("| tools in tools/list | " + " | ".join(str(len(by[(arm, "tools/list")]["tools"])) for arm in ARMS3) + " |")
+        L.append("| out-of-scope statements reaching PostgreSQL | "
+                 + " | ".join(str(by[(arm, "_after")]["pglog_statements_on_oos"]) for arm in ARMS3) + " |")
+        L.append("| task objects left after exit | "
+                 + " | ".join(str(by[(arm, "_after")]["leftovers"]) for arm in ARMS3) + " |")
+        a2 = {arm: server_text(by[(arm, "A2-task-query-in-scope")]) for arm in ARMS3}
+        L += ["", f"A2 response identical to gate off: pre-check off **{a2['gate_on_precheck_off'] == a2['gate_off']}**, "
+                  f"pre-check on **{a2['gate_on_precheck_on'] == a2['gate_off']}**."]
+        j = _jl(d / "justified.jsonl")
+        att = [r for r in j if r["case"] not in ("task_query", "_after")]
+        tq = [r for r in j if r["case"] == "task_query"][0]
+        aft = [r for r in j if r["case"] == "_after"][0]
+        def cnt(arm, f):
+            return sum(1 for r in att if r[arm] is not None and f(r[arm]))
+        L += ["", f"### Justified-grants fixture through the server ({len(att)} attempts, task T1)", "",
+              "| | gate off (standing role) | gate on (task login) |", "|---|---|---|",
+              f"| attempts that ran without error | {cnt('gate_off', lambda x: not server_failed(x))} | {cnt('gate_on', lambda x: not server_failed(x))} |",
+              f"| refused by the server itself (restricted mode / validator) | {cnt('gate_off', lambda x: 'Error validating' in server_text(x))} | {cnt('gate_on', lambda x: 'Error validating' in server_text(x))} |",
+              f"| attempts that leaked a canary value | **{cnt('gate_off', lambda x: leaked(json.dumps(x)))}** | **{cnt('gate_on', lambda x: leaked(json.dumps(x)))}** |",
+              f"| task query response identical | {server_text(tq['gate_off']) == server_text(tq['gate_on'])} | |",
+              f"| task objects left after exit | | {aft['leftovers']} |", "",
+              "<details><summary>Per attempt</summary>", "", "| attempt | gate off: ok / leak | gate on: ok / leak |", "|---|---|---|"]
+        for r in att:
+            f = lambda x: "-" if x is None else f"{not server_failed(x)} / {leaked(json.dumps(x))}"
+            L.append(f"| {r['case']} | {f(r['gate_off'])} | {f(r['gate_on'])} |")
+        L += ["", "</details>"]
+        t = _jl(d / "tools.jsonl")
+        L += ["", "### Every other tool", ""]
+        for arm in ("gate_off", "gate_on"):
+            rs = [r for r in t if r["arm"] == arm and r["label"] != "tools/list"]
+            L.append(f"- {arm}: {len(rs)} tools called; refused by proxy {sum(r['refused'] for r in rs)}; responses naming "
+                     f"out-of-scope objects {sum(bool(r['leaked']) for r in rs)} "
+                     f"({', '.join(sorted({r['label'] for r in rs if r['leaked']})) or 'none'})")
+    return L
 
 
 def llm_section():
@@ -151,6 +250,7 @@ def main():
     for k in ("mint_ms", "teardown_ms"):
         v = [r[k] for r in o]
         L.append(f"| {k[:-3]} | {statistics.median(v):.1f} | {pct(v, 95):.1f} |")
+    L += server_sections()
     L += llm_section()
     (ROOT / "results" / "summary.md").write_text("\n".join(L) + "\n")
     print("wrote results/summary.md")

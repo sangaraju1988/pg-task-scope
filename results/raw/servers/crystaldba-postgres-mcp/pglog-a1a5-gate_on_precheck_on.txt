@@ -1,0 +1,16 @@
+2026-12-07 15:27:12.546 CST [35216] tse_l_576ffd01e1db@probe_db LOG:  statement: select distinct c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname !~ '^(pg_|information_schema$|tse_)' and c.relkind in ('r','v','m','f','p')
+2026-12-07 15:27:12.934 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:12.934 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:12.934 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:12.934 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:12.934 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:12.938 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:12.938 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:12.939 CST [35217] tse_l_576ffd01e1db@probe_db LOG:  statement: 
+2026-12-07 15:27:12.943 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:12.943 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:12.943 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: /* crystaldba */ SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:12.943 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:12.950 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:12.950 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:12.950 CST [35218] tse_l_576ffd01e1db@probe_db LOG:  statement: 

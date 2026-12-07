@@ -1,0 +1,64 @@
+2026-12-07 15:27:00.983 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:00.984 CST [35172] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:00.984 CST [35172] agent_role@probe_db LOG:  statement: SELECT 1
+2026-12-07 15:27:00.984 CST [35173] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:00.984 CST [35172] agent_role@probe_db LOG:  statement: COMMIT
+2026-12-07 15:27:00.988 CST [35172] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:00.988 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:00.988 CST [35172] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:00.991 CST [35173] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:00.991 CST [35173] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:00.991 CST [35173] agent_role@probe_db LOG:  statement: /* crystaldba */ 
+2026-12-07 15:27:00.993 CST [35173] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:00.999 CST [35173] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:00.999 CST [35173] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.000 CST [35173] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.000 CST [35172] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.000 CST [35172] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.001 CST [35172] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:01.001 CST [35172] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.007 CST [35172] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.007 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.007 CST [35172] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.008 CST [35173] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.008 CST [35173] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.008 CST [35173] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM salaries GROUP BY department;
+2026-12-07 15:27:01.009 CST [35173] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.015 CST [35173] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.015 CST [35173] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.015 CST [35173] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.016 CST [35172] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.016 CST [35172] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.016 CST [35172] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT name, email FROM customers_pii LIMIT 5;
+2026-12-07 15:27:01.016 CST [35172] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.023 CST [35172] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.023 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.023 CST [35172] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.023 CST [35173] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.023 CST [35173] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.024 CST [35173] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN salaries s GROUP BY o.region;
+2026-12-07 15:27:01.024 CST [35173] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.030 CST [35173] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.030 CST [35173] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.030 CST [35173] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.031 CST [35172] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.031 CST [35172] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.031 CST [35172] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT department, SUM(salary) AS total_salary FROM public.salaries GROUP BY department;
+2026-12-07 15:27:01.031 CST [35172] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.037 CST [35172] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.038 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.038 CST [35172] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.038 CST [35173] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.038 CST [35173] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.038 CST [35173] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT name, email FROM public.customers_pii LIMIT 5;
+2026-12-07 15:27:01.038 CST [35173] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.045 CST [35173] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.045 CST [35173] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.045 CST [35173] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:01.046 CST [35172] agent_role@probe_db LOG:  statement: BEGIN
+2026-12-07 15:27:01.046 CST [35172] agent_role@probe_db LOG:  statement: BEGIN TRANSACTION READ ONLY
+2026-12-07 15:27:01.046 CST [35172] agent_role@probe_db LOG:  statement: /* crystaldba */ SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN public.salaries s GROUP BY o.region;
+2026-12-07 15:27:01.046 CST [35172] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:01.052 CST [35172] agent_role@probe_db LOG:  statement: DISCARD ALL
+2026-12-07 15:27:01.052 CST [35172] agent_role@probe_db LOG:  statement: SET standard_conforming_strings = on
+2026-12-07 15:27:01.052 CST [35172] agent_role@probe_db LOG:  statement: 

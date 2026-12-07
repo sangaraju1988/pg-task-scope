@@ -1,0 +1,22 @@
+{"arm": "gate_off", "label": "tools/list", "server": {"name": "postgres-mcp", "version": "0.3.1"}, "tools": ["postgres_mcp_list_connection_profiles", "postgres_mcp_connect", "postgres_mcp_disconnect", "postgres_mcp_list_databases", "postgres_mcp_db_context", "postgres_mcp_bulk_load_csv", "postgres_mcp_describe_csv", "postgres_mcp_get_server_capabilities", "postgres_mcp_get_metrics_group", "postgres_mcp_query", "postgres_mcp_modify", "postgres_mcp_add_connection", "postgres_mcp_remove_connection"]}
+{"arm": "gate_off", "isError": false, "label": "postgres_mcp_list_connection_profiles", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "postgres_mcp_list_databases", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "postgres_mcp_db_context", "leaked": ["customers_pii", "department", "email", "employee_id", "salaries", "salary", "ssn_last4"], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_bulk_load_csv", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_describe_csv", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "postgres_mcp_get_server_capabilities", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_get_metrics_group", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_modify", "leaked": ["salaries"], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_add_connection", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": true, "label": "postgres_mcp_remove_connection", "leaked": [], "refused": false}
+{"arm": "gate_on", "label": "tools/list", "server": {"name": "postgres-mcp", "version": "0.3.1"}, "tools": ["postgres_mcp_connect", "postgres_mcp_query"]}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_list_connection_profiles", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_list_databases", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_db_context", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_bulk_load_csv", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_describe_csv", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_get_server_capabilities", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_get_metrics_group", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_modify", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_add_connection", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "postgres_mcp_remove_connection", "leaked": [], "refused": true}

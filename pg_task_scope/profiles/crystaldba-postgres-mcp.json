@@ -2,12 +2,12 @@
   "name": "crystaldba-postgres-mcp",
   "server": "crystaldba/postgres-mcp (Postgres MCP Pro)",
   "command_hint": "postgres-mcp --access-mode=restricted",
-  "status": "untested: DSN variable and tool names from the upstream README, read 7 Dec 2026; argument name of execute_sql not verified",
+  "status": "tested end to end in this repo with crystaldba/postgres-mcp at commit 03c9b31684c178dff0a4139811626411083cebf6 (2026-11-30), --access-mode=restricted, on 2026-12-07",
   "env": {"DATABASE_URI": "{url}"},
   "allow": ["execute_sql"],
-  "scope_answered": {},
+  "scope_answered": {"list_objects": "crystaldba_list_objects"},
   "sql_tool": "execute_sql",
   "sql_arg": "sql",
-  "known_server_tools_readme": ["list_schemas", "list_objects", "get_object_details", "execute_sql", "explain_query",
-    "get_top_queries", "analyze_workload_indexes", "analyze_query_indexes", "analyze_db_health"]
+  "known_server_tools_03c9b31": ["list_schemas", "list_objects", "get_object_details", "explain_query",
+    "analyze_workload_indexes", "analyze_query_indexes", "analyze_db_health", "get_top_queries", "execute_sql"]
 }

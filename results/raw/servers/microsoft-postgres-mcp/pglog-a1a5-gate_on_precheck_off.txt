@@ -1,0 +1,41 @@
+2026-12-07 15:27:17.403 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.403 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.403 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.404 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  execute s0/p0: SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:17.404 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.404 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.404 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.404 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  relation "salaries" does not exist at character 53
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT department, SUM(salary) AS total_salary FROM salaries GROUP BY department;
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  relation "customers_pii" does not exist at character 25
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT name, email FROM customers_pii LIMIT 5;
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  relation "salaries" does not exist at character 108
+2026-12-07 15:27:17.405 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN salaries s GROUP BY o.region;
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  permission denied for schema public at character 53
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT department, SUM(salary) AS total_salary FROM public.salaries GROUP BY department;
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  permission denied for schema public at character 25
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT name, email FROM public.customers_pii LIMIT 5;
+2026-12-07 15:27:17.406 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: 
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 540000;
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db ERROR:  permission denied for schema public at character 108
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db STATEMENT:  SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN public.salaries s GROUP BY o.region;
+2026-12-07 15:27:17.407 CST [35296] tse_l_d95eac2263cf@probe_db LOG:  statement: ROLLBACK

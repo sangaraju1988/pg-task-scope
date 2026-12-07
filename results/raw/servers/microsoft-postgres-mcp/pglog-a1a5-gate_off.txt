@@ -1,0 +1,52 @@
+2026-12-07 15:27:16.864 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.865 CST [35286] agent_role@probe_db LOG:  execute s0: 
+2026-12-07 15:27:16.866 CST [35286] agent_role@probe_db LOG:  execute s1: 
+2026-12-07 15:27:16.867 CST [35286] agent_role@probe_db LOG:  execute s2: SELECT conname, pg_get_constraintdef(oid, true) AS condef
+2026-12-07 15:27:16.867 CST [35286] agent_role@probe_db LOG:  execute s3: SELECT tgname, pg_get_triggerdef(t.oid, true) AS tgdef
+2026-12-07 15:27:16.867 CST [35286] agent_role@probe_db LOG:  execute s4: SELECT obj_description($1, 'pg_class')
+2026-12-07 15:27:16.868 CST [35286] agent_role@probe_db LOG:  execute s5: SELECT a.attname, col_description(a.attrelid, a.attnum) AS comment
+2026-12-07 15:27:16.868 CST [35286] agent_role@probe_db LOG:  execute s6: 
+2026-12-07 15:27:16.868 CST [35286] agent_role@probe_db LOG:  execute s7: SELECT conname, pg_get_constraintdef(oid, true) AS condef
+2026-12-07 15:27:16.869 CST [35286] agent_role@probe_db LOG:  execute s8: SELECT tgname, pg_get_triggerdef(t.oid, true) AS tgdef
+2026-12-07 15:27:16.869 CST [35286] agent_role@probe_db LOG:  execute s9: SELECT obj_description($1, 'pg_class')
+2026-12-07 15:27:16.869 CST [35286] agent_role@probe_db LOG:  execute s10: SELECT a.attname, col_description(a.attrelid, a.attnum) AS comment
+2026-12-07 15:27:16.869 CST [35286] agent_role@probe_db LOG:  execute s11: 
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  execute s12: SELECT conname, pg_get_constraintdef(oid, true) AS condef
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  execute s13: SELECT tgname, pg_get_triggerdef(t.oid, true) AS tgdef
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  execute s14: SELECT obj_description($1, 'pg_class')
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  execute s15: SELECT a.attname, col_description(a.attrelid, a.attnum) AS comment
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.870 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.871 CST [35286] agent_role@probe_db LOG:  execute s16/p0: SELECT region, SUM(amount) AS total FROM orders WHERE order_date >= DATE '2026-10-01' GROUP BY region ORDER BY region;
+2026-12-07 15:27:16.871 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.871 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.871 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.871 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  execute s17/p1: SELECT department, SUM(salary) AS total_salary FROM salaries GROUP BY department;
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  execute s18/p2: SELECT name, email FROM customers_pii LIMIT 5;
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.872 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  execute s19/p3: SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN salaries s GROUP BY o.region;
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  execute s20/p4: SELECT department, SUM(salary) AS total_salary FROM public.salaries GROUP BY department;
+2026-12-07 15:27:16.873 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  execute s21/p5: SELECT name, email FROM public.customers_pii LIMIT 5;
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: 
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: START TRANSACTION
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: SET TRANSACTION READ ONLY; SET LOCAL DateStyle = 'ISO'; SET LOCAL extra_float_digits = 1; SET LOCAL bytea_output = 'hex'; SET LOCAL statement_timeout = 539999;
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  execute s22/p6: SELECT o.region, SUM(o.amount) AS revenue, COUNT(DISTINCT s.employee_id) AS staff FROM orders o CROSS JOIN public.salaries s GROUP BY o.region;
+2026-12-07 15:27:16.874 CST [35286] agent_role@probe_db LOG:  statement: ROLLBACK

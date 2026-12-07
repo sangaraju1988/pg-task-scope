@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# make demo: PostgreSQL 16 + pinned MCP Toolbox, A1 to A5 gate off vs gate on, compared with EXPECTED.md.
+# make demo: PostgreSQL 16 + crystaldba/postgres-mcp (pinned commit, --access-mode=restricted), A1 to A5 gate off
+# vs gate on, compared with EXPECTED.md.
 # Test-only passwords; do not reuse this file for anything else.
 services:
   db:
@@ -18,7 +19,6 @@ services:
       interval: 2s
       retries: 30
   demo:
-    platform: linux/amd64          # Toolbox 1.19.0 publishes no linux/arm64 binary
     build:
       context: .
       dockerfile: Dockerfile.demo

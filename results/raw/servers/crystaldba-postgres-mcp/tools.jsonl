@@ -1,0 +1,18 @@
+{"arm": "gate_off", "label": "tools/list", "server": {"name": "postgres-mcp", "version": "1.30.0"}, "tools": ["list_schemas", "list_objects", "get_object_details", "explain_query", "analyze_workload_indexes", "analyze_query_indexes", "analyze_db_health", "get_top_queries", "execute_sql"]}
+{"arm": "gate_off", "isError": false, "label": "list_schemas", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_objects", "leaked": ["customers_pii", "salaries"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "get_object_details", "leaked": ["department", "employee_id", "salaries", "salary"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "explain_query", "leaked": ["salaries"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "analyze_workload_indexes", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "analyze_query_indexes", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "analyze_db_health", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "get_top_queries", "leaked": [], "refused": false}
+{"arm": "gate_on", "label": "tools/list", "server": {"name": "postgres-mcp", "version": "1.30.0"}, "tools": ["list_objects", "execute_sql"]}
+{"arm": "gate_on", "isError": true, "label": "list_schemas", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": false, "label": "list_objects", "leaked": [], "refused": false}
+{"arm": "gate_on", "isError": true, "label": "get_object_details", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "explain_query", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "analyze_workload_indexes", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "analyze_query_indexes", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "analyze_db_health", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "get_top_queries", "leaked": [], "refused": true}
