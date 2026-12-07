@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd: run the reaper every 300 s.
+     cp deploy/local.pg-task-scope.sweep.plist ~/Library/LaunchAgents/
+     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.pg-task-scope.sweep.plist
+     Edit the paths and DSN first; keep the broker password in ~/.pgpass (chmod 600). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.pg-task-scope.sweep</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/local/opt/pg-task-scope/.venv/bin/pg-task-scope</string>
+    <string>sweep</string>
+    <string>--older-than</string><string>3600</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PGTS_ADMIN_DSN</key><string>host=127.0.0.1 port=5432 dbname=appdb user=tse_broker</string>
+    <key>PGTS_AUDIT</key><string>/usr/local/var/log/pg-task-scope-audit.jsonl</string>
+  </dict>
+  <key>StartInterval</key><integer>300</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardErrorPath</key><string>/usr/local/var/log/pg-task-scope-sweep.err</string>
+</dict>
+</plist>

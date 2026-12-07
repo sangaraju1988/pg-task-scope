@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+.PHONY: demo demo-clean test eval summary
+demo:            ## A1-A5 gate off vs gate on with PostgreSQL 16 + Toolbox 1.19.0 in Docker; compares with EXPECTED.md
+	docker compose up --build --abort-on-container-exit --exit-code-from demo
+demo-clean:
+	docker compose down -v
+test:            ## local test suite (throwaway cluster in ./.pgdata on port 55432)
+	.venv/bin/python -m pytest -q
+eval:            ## regenerate results/raw (pass SERVER_CMD="... toolbox --prebuilt=postgres --stdio")
+	.venv/bin/python -m eval.run_all $(if $(SERVER_CMD),--server-cmd "$(SERVER_CMD)")
+summary:
+	.venv/bin/python -m eval.summarize

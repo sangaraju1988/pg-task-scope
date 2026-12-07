@@ -1,0 +1,9 @@
+# Column and row scope: one region, one quarter, no order ids.
+version: 1
+description: East region revenue, Q4 2026
+tables:
+  orders:
+    columns: [region, amount, order_date]
+    rows:
+      - {column: region, op: "=", value: East}
+      - {column: order_date, op: between, value: ["2026-10-01", "2026-12-31"]}

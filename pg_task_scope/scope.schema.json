@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pg-task-scope.invalid/scope.schema.json",
+  "title": "pg-task-scope task scope",
+  "description": "Tables a task may read, the columns of each, and a conjunctive literal-only row filter. Values are rendered with driver quoting; no SQL text is accepted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tables"],
+  "properties": {
+    "version": {"const": 1},
+    "description": {"type": "string"},
+    "base_schema": {"$ref": "#/$defs/ident", "default": "public"},
+    "tables": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_$]{0,62}(\\.[A-Za-z_][A-Za-z0-9_$]{0,62})?$"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["columns"],
+        "properties": {
+          "columns": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/ident"}},
+          "rows": {"type": "array", "items": {"$ref": "#/$defs/filter"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ident": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_$]{0,62}$"},
+    "scalar": {"type": ["string", "number", "boolean"]},
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["column", "op", "value"],
+      "properties": {"column": {"$ref": "#/$defs/ident"}, "op": {"enum": ["=", "in", "between", ">=", "<="]}, "value": true},
+      "allOf": [
+        {"if": {"properties": {"op": {"const": "in"}}},
+         "then": {"properties": {"value": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/scalar"}}}}},
+        {"if": {"properties": {"op": {"const": "between"}}},
+         "then": {"properties": {"value": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/scalar"}}}}},
+        {"if": {"properties": {"op": {"enum": ["=", ">=", "<="]}}},
+         "then": {"properties": {"value": {"$ref": "#/$defs/scalar"}}}}
+      ]
+    }
+  }
+}

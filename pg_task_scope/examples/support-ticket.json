@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "support task: one customer's contact details and their recent orders, no SSN",
+  "base_schema": "public",
+  "tables": {
+    "customers_pii": {"columns": ["customer_id", "name", "email"],
+                      "rows": [{"column": "customer_id", "op": "=", "value": 2}]},
+    "orders": {"columns": ["order_id", "amount", "order_date"],
+               "rows": [{"column": "order_date", "op": ">=", "value": "2026-10-01"},
+                        {"column": "order_id", "op": "in", "value": [1, 2, 3]}]}
+  }
+}

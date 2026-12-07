@@ -1,0 +1,4 @@
+# Runtime lock for the demo image and `pip install -r`. Generated from the dev venv on 2026-12-07 (Python 3.12.14).
+psycopg==3.3.9
+PyYAML==6.0.4
+typing_extensions==4.16.0

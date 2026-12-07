@@ -1,0 +1,16 @@
+{
+  "name": "microsoft-postgres-mcp",
+  "server": "microsoft/postgres-mcp",
+  "command_hint": "npx -y @microsoft/postgres-mcp run",
+  "status": "untested: env variables and tool names from the upstream README and USAGE.md, read 7 Dec 2026; argument names not verified",
+  "warning": "postgres_mcp_connect takes a profile name; saved profiles in the OS keyring may hold standing credentials. Run the server under a user or HOME with no saved profiles.",
+  "env": {"POSTGRES_MCP_CONNECTION_STRING": "{dsn}", "POSTGRES_MCP_PROFILE_NAME": "pg-task-scope"},
+  "allow": ["postgres_mcp_connect", "postgres_mcp_query"],
+  "scope_answered": {},
+  "sql_tool": "postgres_mcp_query",
+  "sql_arg": "query",
+  "known_server_tools_readme": ["postgres_mcp_add_connection", "postgres_mcp_bulk_load_csv", "postgres_mcp_connect",
+    "postgres_mcp_db_context", "postgres_mcp_describe_csv", "postgres_mcp_disconnect", "postgres_mcp_get_metrics_group",
+    "postgres_mcp_get_server_capabilities", "postgres_mcp_list_connection_profiles", "postgres_mcp_list_databases",
+    "postgres_mcp_modify", "postgres_mcp_query", "postgres_mcp_remove_connection"]
+}

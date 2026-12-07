@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0
+# make demo: PostgreSQL 16 + pinned MCP Toolbox, A1 to A5 gate off vs gate on, compared with EXPECTED.md.
+# Test-only passwords; do not reuse this file for anything else.
+services:
+  db:
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_PASSWORD: demo-only
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command: >
+      postgres -c log_statement=all -c logging_collector=on -c log_directory=log
+               -c log_filename=server.log -c log_file_mode=0644 -c "log_line_prefix=%m [%p] %u@%d "
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  demo:
+    platform: linux/amd64          # Toolbox 1.19.0 publishes no linux/arm64 binary
+    build:
+      context: .
+      dockerfile: Dockerfile.demo
+    network_mode: "service:db"     # the eval scripts connect to 127.0.0.1
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGTS_PORT: "5432"
+      PGPASSWORD: demo-only
+      PGTS_PGLOG: /pgdata/log/server.log
+    volumes:
+      - pgdata:/pgdata:ro
+volumes:
+  pgdata:

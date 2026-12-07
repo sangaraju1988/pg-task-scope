@@ -1,0 +1,5 @@
+{"after": {"roles": 0, "schemas": 0}, "case": "normal_exit"}
+{"after": {"roles": 0, "schemas": 0}, "case": "SIGINT", "during": {"roles": 2, "schemas": 1}, "exit": 130}
+{"after": {"roles": 0, "schemas": 0}, "case": "SIGTERM", "during": {"roles": 2, "schemas": 1}, "exit": 130}
+{"after_kill": {"roles": 2, "schemas": 1}, "after_sweep": {"roles": 0, "schemas": 0}, "case": "SIGKILL_then_sweep"}
+{"after": {"roles": 0, "schemas": 0}, "all_could_read": true, "case": "concurrent_20", "distinct_logins": 20, "errors": [], "minted": 20}

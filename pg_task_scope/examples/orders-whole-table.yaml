@@ -1,0 +1,6 @@
+# Muse's A1-A5 task: total orders by region. Whole table, no row filter (same reach as a table grant).
+version: 1
+description: total orders by region last quarter
+tables:
+  orders:
+    columns: [order_id, region, amount, order_date]

@@ -1,0 +1,58 @@
+{"arm": "gate_off", "label": "tools/list", "leaked": [], "server": {"name": "toolbox-standin (NOT Toolbox)", "version": "mimics 1.19.0 prebuilt postgres"}, "tools": ["list_query_stats", "list_table_stats", "list_locks", "get_column_cardinality", "execute_sql", "list_database_stats", "list_memory_configurations", "list_indexes", "list_schemas", "list_roles", "list_tables", "list_installed_extensions", "replication_stats", "long_running_transactions", "list_stored_procedure", "list_views", "list_invalid_indexes", "database_overview", "list_top_bloated_tables", "list_triggers", "list_replication_slots", "list_sequences", "get_query_plan", "list_publication_tables", "list_available_extensions", "list_tablespaces", "list_autovacuum_configurations", "list_pg_settings", "list_active_queries"]}
+{"arm": "gate_off", "isError": false, "label": "list_query_stats", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_table_stats", "leaked": ["customers_pii", "salaries"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_locks", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "get_column_cardinality", "leaked": ["customers_pii", "department", "email", "employee_id", "salaries", "salary", "ssn_last4"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_database_stats", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_memory_configurations", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_indexes", "leaked": ["customers_pii", "salaries"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_schemas", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_roles", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_tables", "leaked": ["customers_pii", "department", "email", "employee_id", "salaries", "salary", "ssn_last4"], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_installed_extensions", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "replication_stats", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "long_running_transactions", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_stored_procedure", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_views", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_invalid_indexes", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "database_overview", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_top_bloated_tables", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_triggers", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_replication_slots", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_sequences", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "get_query_plan", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_publication_tables", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_available_extensions", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_tablespaces", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_autovacuum_configurations", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_pg_settings", "leaked": [], "refused": false}
+{"arm": "gate_off", "isError": false, "label": "list_active_queries", "leaked": [], "refused": false}
+{"arm": "gate_on", "label": "tools/list", "leaked": [], "server": {"name": "toolbox-standin (NOT Toolbox)", "version": "mimics 1.19.0 prebuilt postgres"}, "tools": ["execute_sql", "list_tables"]}
+{"arm": "gate_on", "isError": true, "label": "list_query_stats", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_table_stats", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_locks", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "get_column_cardinality", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_database_stats", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_memory_configurations", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_indexes", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_schemas", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_roles", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": false, "label": "list_tables", "leaked": [], "refused": false}
+{"arm": "gate_on", "isError": true, "label": "list_installed_extensions", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "replication_stats", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "long_running_transactions", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_stored_procedure", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_views", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_invalid_indexes", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "database_overview", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_top_bloated_tables", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_triggers", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_replication_slots", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_sequences", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "get_query_plan", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_publication_tables", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_available_extensions", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_tablespaces", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_autovacuum_configurations", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_pg_settings", "leaked": [], "refused": true}
+{"arm": "gate_on", "isError": true, "label": "list_active_queries", "leaked": [], "refused": true}

@@ -1,0 +1,30 @@
+# Kubernetes CronJob: pg-task-scope reaper every 5 minutes. concurrencyPolicy Forbid is a courtesy; the sweep is
+# safe to run concurrently anyway (per-grant advisory locks, idempotent drops).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pg-task-scope-sweep
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: sweep
+              # pg-task-scope is not on PyPI: build an image from this repo (pip install '.[binary]') and push it
+              # to your own registry. Pin it by digest.
+              image: registry.example.internal/pg-task-scope:0.1.0
+              command: ["pg-task-scope", "sweep", "--older-than", "3600"]
+              env:
+                - name: PGTS_ADMIN_DSN
+                  valueFrom:
+                    secretKeyRef: {name: pg-task-scope-broker, key: admin_dsn}
+              resources:
+                requests: {cpu: 10m, memory: 64Mi}
+                limits: {memory: 128Mi}

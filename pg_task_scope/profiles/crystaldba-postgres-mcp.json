@@ -1,0 +1,13 @@
+{
+  "name": "crystaldba-postgres-mcp",
+  "server": "crystaldba/postgres-mcp (Postgres MCP Pro)",
+  "command_hint": "postgres-mcp --access-mode=restricted",
+  "status": "untested: DSN variable and tool names from the upstream README, read 7 Dec 2026; argument name of execute_sql not verified",
+  "env": {"DATABASE_URI": "{url}"},
+  "allow": ["execute_sql"],
+  "scope_answered": {},
+  "sql_tool": "execute_sql",
+  "sql_arg": "sql",
+  "known_server_tools_readme": ["list_schemas", "list_objects", "get_object_details", "execute_sql", "explain_query",
+    "get_top_queries", "analyze_workload_indexes", "analyze_query_indexes", "analyze_db_health"]
+}

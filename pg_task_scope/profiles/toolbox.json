@@ -1,0 +1,19 @@
+{
+  "name": "toolbox",
+  "server": "googleapis/mcp-toolbox, prebuilt postgres",
+  "command_hint": "toolbox --prebuilt=postgres --stdio",
+  "status": "tested in this repo against a scripted stand-in only; real binary pending (see VERIFIED.md)",
+  "env": {"POSTGRES_HOST": "{host}", "POSTGRES_PORT": "{port}", "POSTGRES_DATABASE": "{dbname}",
+          "POSTGRES_USER": "{user}", "POSTGRES_PASSWORD": "{password}"},
+  "allow": ["execute_sql"],
+  "scope_answered": {"list_tables": "toolbox_list_tables"},
+  "sql_tool": "execute_sql",
+  "sql_arg": "sql",
+  "known_server_tools_1_19_0": ["list_query_stats", "list_table_stats", "list_locks", "get_column_cardinality",
+    "execute_sql", "list_database_stats", "list_memory_configurations", "list_indexes", "list_schemas", "list_roles",
+    "list_tables", "list_installed_extensions", "replication_stats", "long_running_transactions",
+    "list_stored_procedure", "list_views", "list_invalid_indexes", "database_overview", "list_top_bloated_tables",
+    "list_triggers", "list_replication_slots", "list_sequences", "get_query_plan", "list_publication_tables",
+    "list_available_extensions", "list_tablespaces", "list_autovacuum_configurations", "list_pg_settings",
+    "list_active_queries"]
+}

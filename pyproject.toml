@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pg-task-scope"
+version = "0.1.0.dev0"
+description = "Declarative task scope in, ephemeral least-privilege PostgreSQL login out, torn down at task end."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["psycopg>=3.1"]
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6"]
+binary = ["psycopg[binary]>=3.1"]
+test = ["pytest>=8", "PyYAML>=6", "jsonschema>=4"]
+examples = ["langchain>=1.5", "langgraph>=1.2", "langchain-ollama>=1.2"]
+
+[project.scripts]
+pg-task-scope = "pg_task_scope.cli:main"
+
+[tool.setuptools]
+packages = ["pg_task_scope"]
+
+[tool.setuptools.package-data]
+pg_task_scope = ["scope.schema.json", "examples/*", "profiles/*.json"]
