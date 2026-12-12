@@ -123,8 +123,6 @@ MCP Toolbox latest release v1.19.0 (repository `googleapis/mcp-toolbox`, not run
 ## Not verified
 
 - MCP Toolbox: only the stand-in has been run, never the real binary.
-- `make demo` has not been run (no Docker on the build machine); `EXPECTED.md` comes from the same code run
-  outside Docker.
 - The postgres-dba-mcp profile is untested. No managed PostgreSQL service was tested; `OPERATIONS.md`
   summarises their documentation only.
 

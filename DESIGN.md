@@ -41,7 +41,7 @@ M's `GRANT SELECT ON public.orders TO login` is P's view `tse_<id>.orders AS SEL
 
 1. **"Bound as parameters" vs views.** PostgreSQL does not accept bind parameters in `CREATE VIEW`. Plan: values are type-checked (str, int, float, bool, date, `None` refused) and rendered with `psycopg.sql.Literal` (driver quoting, never string concatenation); identifiers with `sql.Identifier`. Confirm this meets the intent.
 2. **Requires PostgreSQL 16+** (`GRANT … WITH INHERIT/SET` options). Verified live on 16.16 (VERIFIED.md).
-3. **Environment.** Docker daemon is not running (rechecked); Homebrew PostgreSQL 16.16 is installed, so tests will use a throwaway `initdb` cluster in `./.pgdata` on port 55432.
+3. **Environment.** Tests use a throwaway `initdb` cluster in `./.pgdata` on port 55432 (Homebrew PostgreSQL 16.16). `make demo` (Docker) was run on 2026-12-12 and matches EXPECTED.md.
 4. **Git identity.** Resolved: commits use "Venkata M Sangaraju" (local git config of this repo).
 
 ## Deviations from P made while building (Step 2 to 5), each tested

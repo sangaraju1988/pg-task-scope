@@ -62,8 +62,9 @@ def write(name, recs):
 def leftovers():
     with psycopg.connect(SUPER, autocommit=True) as c:
         roles = c.execute("select count(*) from pg_roles where rolname ~ '^tse_[rl]_[0-9a-f]{12}$'").fetchone()[0]
+        present = {r[0] for r in c.execute("select datname from pg_database")}
     ns = 0
-    for d in ("probe_db", "justified_db"):
+    for d in [d for d in ("probe_db", "justified_db") if d in present]:  # the Docker demo loads probe_db only
         with psycopg.connect(SUPER.replace("dbname=postgres", f"dbname={d}"), autocommit=True) as c:
             ns += c.execute("select count(*) from pg_namespace where nspname ~ '^tse_[0-9a-f]{12}$'").fetchone()[0]
     return {"schemas": ns, "roles": roles}

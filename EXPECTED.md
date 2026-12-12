@@ -7,8 +7,8 @@ diff). The comparison is exact, line by line, on the block between the markers.
 
 This block was produced on 2026-12-07 by the same code outside Docker (macOS, PostgreSQL 16.16 from Homebrew, the
 same pinned postgres-mcp commit): `python -m eval.run_server crystaldba-postgres-mcp` then
-`python -m eval.demo --table-only`. `make demo` itself has not been run yet, because Docker was not available on
-that machine; the first Docker run is the check that the container reproduces it.
+`python -m eval.demo --table-only`. `make demo` was then run on 2026-12-12 (Docker 29.5.3, linux/arm64 on an
+Apple silicon Mac) and printed `MATCHES EXPECTED.md`: the container reproduces the block exactly.
 
 <!-- demo-table-begin -->
 | # | gate off (standing role) | gate on, pre-check off | gate on, pre-check on |
