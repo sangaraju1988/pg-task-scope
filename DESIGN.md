@@ -39,7 +39,16 @@ M's `GRANT SELECT ON public.orders TO login` is P's view `tse_<id>.orders AS SEL
 
 ## Open points for the author
 
-1. **"Bound as parameters" vs views.** PostgreSQL does not accept bind parameters in `CREATE VIEW`. Plan: values are type-checked (str, int, float, bool, date, `None` refused) and rendered with `psycopg.sql.Literal` (driver quoting, never string concatenation); identifiers with `sql.Identifier`. Confirm this meets the intent.
+1. **"Bound as parameters" vs views.** Resolved (2026-12-12): option A. PostgreSQL does not accept bind parameters
+   in `CREATE VIEW`, so filter values are type-checked (str, int, float, Decimal, bool, date, datetime; `None`, NaN,
+   bytes, containers, strings with NUL or lone surrogates refused at parse time) and rendered with
+   `psycopg.sql.Literal`, which uses `E'...'` strings for backslashes; identifiers use `sql.Identifier`. Options
+   considered and not taken: (B) a per-task value table the view joins against (no value in DDL text, but more objects
+   and grants, weaker plans); (C) server-side `quote_literal` before building the DDL (an extra round trip, still
+   text-built DDL). `tests/test_literals.py` checks 23 hostile strings with `=`, `in` and `between`, under
+   `standard_conforming_strings` on and off, plus typed values: each view returns exactly the rows of the
+   parameterized query, adds one relation and no role, and its `pg_get_viewdef` recreates a view with the same rows.
+   A mutation check (naive `'...'` quoting) makes 18 of those tests fail.
 2. **Requires PostgreSQL 16+** (`GRANT … WITH INHERIT/SET` options). Verified live on 16.16 (VERIFIED.md).
 3. **Environment.** Tests use a throwaway `initdb` cluster in `./.pgdata` on port 55432 (Homebrew PostgreSQL 16.16). `make demo` (Docker) was run on 2026-12-12 and matches EXPECTED.md.
 4. **Git identity.** Resolved: commits use "Venkata M Sangaraju" (local git config of this repo).

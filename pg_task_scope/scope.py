@@ -15,6 +15,9 @@ A scope document (YAML or JSON, see ``scope.schema.json``)::
 Predicates are literal-only. Values are type-checked here and rendered with psycopg's ``sql.Literal`` (driver
 quoting) by :mod:`pg_task_scope.ddl`; no caller text is ever spliced into SQL. PostgreSQL does not accept bind
 parameters in ``CREATE VIEW``, so driver-side literal quoting is the strongest form available for a view body.
+Strings holding NUL or lone surrogates are refused here, before any SQL is built. ``tests/test_literals.py`` checks
+hostile values (quotes, backslashes, dollar quotes, comment markers, Unicode, long strings) against a parameterized
+query, also with ``standard_conforming_strings = off``.
 """
 from __future__ import annotations
 
@@ -47,6 +50,13 @@ def _scalar(v: Any, where: str) -> Any:
         raise ScopeError(f"{where}: value must be a string, number, boolean or date, not {type(v).__name__}")
     if isinstance(v, float) and v != v:
         raise ScopeError(f"{where}: NaN is not allowed")
+    if isinstance(v, str):
+        if "\x00" in v:
+            raise ScopeError(f"{where}: NUL characters are not allowed (PostgreSQL text cannot hold them)")
+        try:
+            v.encode("utf-8")
+        except UnicodeEncodeError:
+            raise ScopeError(f"{where}: string is not valid Unicode (lone surrogate)") from None
     return v
 
 
